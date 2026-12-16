@@ -465,7 +465,7 @@ int CountLeadingZeros(T integer_input) {
   if (integer_input == 0) {
     return std::numeric_limits<T>::digits;
   }
-#if defined(__GNUC__)
+#if defined(__GNUC__) || defined(__clang__)
   if (std::is_same<T, uint32_t>::value) {
     return __builtin_clz(integer_input);
   } else if (std::is_same<T, uint64_t>::value) {
